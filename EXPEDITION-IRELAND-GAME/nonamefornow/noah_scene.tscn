@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://c13p0qman2wl5"]
+
+[ext_resource type="Texture2D" uid="uid://bmp23w25jcrea" path="res://icon.svg" id="1_7htp5"]
+
+[sub_resource type="GDScript" id="GDScript_so3nc"]
+resource_name = "PlayerStats"
+script/source = "extends CharacterBody2D
+
+var curHp : int = 100
+var maxHp : int = 100
+var curAp : int = 100
+var maxAp : int = 100
+var curMp : int = 100
+var maxMp : int = 100
+var gold : int = 0
+
+var inteligence : int = 0
+var strength : int = 0
+var magic : int = 0
+
+var curLevel : int = 0
+var curXp : int = 0
+var xpToNextLevel : int = 50
+var xpToLevelIncreaseRate : float = 1.2
+
+var interactDist : int = 70
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l5yfp"]
+size = Vector2(128, 129)
+
+[sub_resource type="GDScript" id="GDScript_720te"]
+resource_name = "noah_body"
+script/source = "extends Node2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[node name="noah_node" type="Node2D" unique_id=1336141366]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1324070965]
+position = Vector2(558, 430)
+script = SubResource("GDScript_so3nc")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=217328980]
+texture = ExtResource("1_7htp5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=45438668]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_l5yfp")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=106213967]
+
+[node name="noah_char" type="Node2D" parent="." unique_id=1478707359]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="noah_char" unique_id=1689825587]
+
+[node name="noah_body" type="Node2D" parent="noah_char" unique_id=2024005643]
+script = SubResource("GDScript_720te")
+
+[node name="Sprite2D" type="Sprite2D" parent="noah_char" unique_id=1886513374]

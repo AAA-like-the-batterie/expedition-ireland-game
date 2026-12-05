@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://bsuomfyd05fmr"]
+
+[ext_resource type="Script" uid="uid://db370rt2ssvl2" path="res://player_stat.gd" id="1_sndv5"]
+[ext_resource type="Texture2D" uid="uid://bmp23w25jcrea" path="res://icon.svg" id="2_ggq0i"]
+
+[sub_resource type="GDScript" id="GDScript_ixb7c"]
+resource_name = "amira_stat"
+script/source = "extends Node2D
+
+var curHp : int = 100
+var maxHp : int = 100
+var curAp : int = 100
+var maxAp : int = 100
+var curMp : int = 100
+var maxMp : int = 100
+var gold : int = 0
+
+var inteligence : int = 0
+var strength : int = 0
+var magic : int = 0
+
+var curLevel : int = 0
+var curXp : int = 0
+var xpToNextLevel : int = 50
+var xpToLevelIncreaseRate : float = 1.2
+
+var interactDist : int = 70
+"
+
+[sub_resource type="GDScript" id="GDScript_720te"]
+resource_name = "amira_body_2d"
+script/source = "extends Node2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ditmf"]
+size = Vector2(128, 129)
+
+[node name="amira_node" type="Node2D" unique_id=733360484]
+
+[node name="amira_char" type="Node2D" parent="." unique_id=2055703840]
+script = SubResource("GDScript_ixb7c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="amira_char" unique_id=1258792773]
+
+[node name="amira_body" type="Node2D" parent="amira_char" unique_id=540892461]
+script = SubResource("GDScript_720te")
+
+[node name="Sprite2D" type="Sprite2D" parent="amira_char" unique_id=2136136397]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=968858350]
+position = Vector2(558, 430)
+script = ExtResource("1_sndv5")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=1544734652]
+texture = ExtResource("2_ggq0i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1687836032]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_ditmf")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1886384171]

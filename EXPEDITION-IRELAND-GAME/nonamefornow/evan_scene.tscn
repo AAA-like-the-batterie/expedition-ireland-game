@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://l5h87ie51fme"]
+
+[ext_resource type="Texture2D" uid="uid://bmp23w25jcrea" path="res://icon.svg" id="1_65nww"]
+
+[sub_resource type="GDScript" id="GDScript_imo1b"]
+resource_name = "evan_body_2d"
+script/source = "extends Node2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[sub_resource type="GDScript" id="GDScript_4ntjm"]
+resource_name = "PlayerStats"
+script/source = "extends CharacterBody2D
+
+var curHp : int = 100
+var maxHp : int = 100
+var curAp : int = 100
+var maxAp : int = 100
+var curMp : int = 100
+var maxMp : int = 100
+var gold : int = 0
+
+var inteligence : int = 0
+var strength : int = 0
+var magic : int = 0
+
+var curLevel : int = 0
+var curXp : int = 0
+var xpToNextLevel : int = 50
+var xpToLevelIncreaseRate : float = 1.2
+
+var interactDist : int = 70
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qg5sq"]
+size = Vector2(128, 129)
+
+[node name="evan_node" type="Node2D" unique_id=99751446]
+
+[node name="evan_char" type="Node2D" parent="." unique_id=468515982]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="evan_char" unique_id=279021395]
+
+[node name="evan_body" type="Node2D" parent="evan_char" unique_id=1776142711]
+script = SubResource("GDScript_imo1b")
+
+[node name="Sprite2D" type="Sprite2D" parent="evan_char" unique_id=1237423007]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1794411474]
+position = Vector2(558, 430)
+script = SubResource("GDScript_4ntjm")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=972941418]
+texture = ExtResource("1_65nww")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1516628646]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_qg5sq")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1781192295]
