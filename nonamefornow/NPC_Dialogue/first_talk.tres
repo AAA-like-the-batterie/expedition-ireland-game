@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3 uid="uid://cihufjdi11n2b"]
+
+[ext_resource type="Texture2D" uid="uid://dt7quc7rqvihm" path="res://Sprite/Ami/Final.png" id="1_v2330"]
+[ext_resource type="Script" uid="uid://b4nndgoedn722" path="res://Script/Dialogue/dialogue.gd" id="2_mkvuh"]
+
+[resource]
+script = ExtResource("2_mkvuh")
+name_npc = "Amîra"
+npc_icon = ExtResource("1_v2330")
+lines = Array[String](["Woah, stranger danger.", "I've never see you around before..", "Then I’ll let you visit the village !"])

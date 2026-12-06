@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://c71efm5nw007v"]
+
+[ext_resource type="Texture2D" uid="uid://bbcruxrvdy46m" path="res://scene/Cutscene.png" id="1_ye7fo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ix241"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ye7fo"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="Cutscene" type="CanvasLayer" unique_id=97382707]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1299273848]
+offset_left = 1.0
+offset_top = 3.0
+offset_right = 1153.0
+offset_bottom = 748.0
+texture = ExtResource("1_ye7fo")
+
+[node name="Panel2" type="Panel" parent="TextureRect" unique_id=624709022]
+layout_mode = 0
+offset_left = 271.0
+offset_top = 470.0
+offset_right = 853.0
+offset_bottom = 646.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ix241")
+
+[node name="Panel" type="Panel" parent="TextureRect" unique_id=751294086]
+layout_mode = 0
+offset_left = 286.0
+offset_top = 481.0
+offset_right = 836.0
+offset_bottom = 631.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ye7fo")
+
+[node name="Panel" type="TextEdit" parent="TextureRect/Panel" unique_id=1371261972]
+layout_mode = 0
+offset_right = 216.0
+offset_bottom = 40.0
